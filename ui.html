@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elara Design | Luxury Miami Interior Design</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "tertiary": "#002627",
+                        "surface-container-high": "#eae8e3",
+                        "secondary-fixed": "#ffdea5",
+                        "on-primary-fixed-variant": "#2e476f",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#44474e",
+                        "surface": "#fbf9f4",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#aec7f7",
+                        "tertiary-fixed-dim": "#9ecfd1",
+                        "surface-variant": "#e4e2dd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#261900",
+                        "on-surface": "#1b1c19",
+                        "inverse-primary": "#aec7f7",
+                        "on-tertiary-fixed": "#002021",
+                        "surface-bright": "#fbf9f4",
+                        "inverse-on-surface": "#f2f1ec",
+                        "secondary-container": "#fed488",
+                        "on-secondary-container": "#785a1a",
+                        "surface-container-low": "#f5f3ee",
+                        "on-primary-container": "#87a0cd",
+                        "primary-container": "#1b365d",
+                        "surface-container": "#f0eee9",
+                        "inverse-surface": "#30312e",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dbdad5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#001b3d",
+                        "on-tertiary-fixed-variant": "#1a4e50",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "on-tertiary-container": "#77a8aa",
+                        "surface-tint": "#465f88",
+                        "background": "#fbf9f4",
+                        "primary": "#002046",
+                        "tertiary-container": "#013d3f",
+                        "secondary": "#775a19",
+                        "outline": "#74777f",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container-highest": "#e4e2dd",
+                        "on-background": "#1b1c19",
+                        "primary-fixed": "#d6e3ff",
+                        "secondary-fixed-dim": "#e9c176",
+                        "tertiary-fixed": "#b9ecee",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "gutter": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Montserrat"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-lg": ["Montserrat"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "label-sm": ["Montserrat"],
+                        "body-lg": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { scroll-behavior: smooth; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .ambient-shadow { box-shadow: 0 10px 40px rgba(0, 32, 70, 0.05); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed overflow-x-hidden">
+<!-- TopAppBar (Desktop) -->
+<header class="hidden md:block fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-xl bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md shadow-[0_4px_30px_rgba(0,32,70,0.03)] transition-all duration-500 ease-in-out">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<button class="text-on-surface-variant dark:text-outline hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300">
+<span class="material-symbols-outlined" style="font-size: 28px;">menu</span>
+</button>
+<div class="font-headline-md text-headline-md tracking-[0.2em] text-primary dark:text-primary-fixed">
+                ELARA DESIGN
+            </div>
+<button class="text-on-surface-variant dark:text-outline hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300">
+<span class="material-symbols-outlined" style="font-size: 28px;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- TopAppBar (Mobile Anchor) -->
+<header class="md:hidden fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,32,70,0.03)] transition-all duration-500 ease-in-out px-margin-mobile py-4 flex justify-between items-center">
+<span class="material-symbols-outlined text-on-surface-variant">menu</span>
+<div class="font-headline-lg-mobile text-headline-lg-mobile tracking-[0.2em] text-primary">
+            ELARA
+        </div>
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</header>
+<main class="pb-32 md:pb-0 pt-[80px]">
+<!-- Hero Section -->
+<section class="relative w-full h-[751px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A breathtaking, sun-drenched high-end luxury Miami penthouse interior living room. Floor-to-ceiling windows reveal a brilliant ocean view under a clear blue sky. The decor features minimalist, sophisticated furniture in neutral 'bone' tones, creating an airy, expensive, and elegant modern coastal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADtUvHzq21jxQFXuRQVrz9BKPneJlfsYSTyjdFIJ6sjdvrey9Wd_RfJowfdhe-IHgV2bdJyIbgjgwoEhEw4oy82K-hftd21LvWYV7xC09p2CuXSgcuf9DQFztc0y4-PrtBNs1dfLpy20YyfYjck77uX5vCBUoeUuOe00E9bgH3ej-M480didA6FKE0J5R5cegdQV3IYT0pcEcx_8MMof_zdbWZEvk6V2bYDMhCYE3Dtd8FVKJ-ucnIn5uCB5B4E-tM6CaI1i2qqpU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-90"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile max-w-[800px] mx-auto mt-20">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6 animate-fade-in-up">
+                    Elevating Miami Living
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">
+                    Curating sun-drenched, high-end interiors that blend architectural precision with effortless coastal luxury.
+                </p>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-12 py-4 rounded-DEFAULT hover:bg-primary-container transition-colors duration-300 tracking-widest uppercase">
+                    Explore Portfolio
+                </button>
+</div>
+</section>
+<!-- Featured Projects Horizontal Scroll -->
+<section class="py-[128px] max-w-container-max mx-auto">
+<div class="px-margin-mobile md:px-margin-desktop mb-12 flex justify-between items-end">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-2 block">Curation</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Featured Spaces</h2>
+</div>
+<button class="hidden md:flex items-center gap-2 font-label-lg text-label-lg text-primary hover:text-secondary transition-colors">
+                    View All <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory px-margin-mobile md:px-margin-desktop gap-8 pb-12">
+<!-- Project 1 -->
+<div class="snap-center shrink-0 w-[85vw] md:w-[600px] relative group cursor-pointer">
+<div class="h-[400px] md:h-[500px] w-full rounded-DEFAULT overflow-hidden ambient-shadow bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A luxurious, minimalist modern kitchen in a Miami residence. Pristine white marble countertops, brushed gold fixtures, and sleek, handleless bone-colored cabinetry. High-end editorial lighting emphasizes the clean lines and spacious, sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAIyCoGogtlKYYeWnMruMLymu-ynAdegAfUXUNzQKhq4p9LzBMW85pr5benpgDZ6T9GiLWYfhiYaPQMKbYkFIFFshQwiGygjEFY8YEg50aZgOzwJWRAQ4ux8-tFSgu9C5w7ewDF0DLExerYyBUDn-oTSZyHIGK83fBC1qV1gK1D7qzeWyHY66u8wDNriGEtHyY5xCiNBv1-EXUizOF1UEME1Jhcs_HZxwC3IWHtC-IDhCjujPoeFsJdVf24aLCfg1V7gmYBbzYN6Y"/>
+</div>
+<div class="glass-panel absolute bottom-6 left-6 right-6 p-6 rounded-DEFAULT translate-y-2 opacity-90 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+<div class="flex gap-2 mb-3">
+<span class="bg-primary-fixed-dim/30 text-primary font-label-sm text-[10px] uppercase tracking-wider px-3 py-1 rounded-full">Residential</span>
+<span class="bg-primary-fixed-dim/30 text-primary font-label-sm text-[10px] uppercase tracking-wider px-3 py-1 rounded-full">Miami Beach</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">The Biscayne Estate</h3>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="snap-center shrink-0 w-[85vw] md:w-[600px] relative group cursor-pointer">
+<div class="h-[400px] md:h-[500px] w-full rounded-DEFAULT overflow-hidden ambient-shadow bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A serene, high-end luxury bathroom design. Featuring a freestanding sculptural white bathtub against a textured plaster wall. Soft, diffused natural light pours in, highlighting brushed brass accents and light oak wood tones in a minimalist, spa-like environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6XuUWhetqlqcUh2MZfFWUUqhZ6PSXDl7lJwvRa81zYymUAFXEl-RutNixxRV2PiXcklVCbGKLDDr785m_kw3IOQYmPCxxW5EMtme8lYCYkawOp3vuY3OE-M9dOzt7WSJHs4wb9hEexdW4adqVpJNQHmQ6ZBSm5jeiprSYiImTFlWTeOthdgFScpxp2qLZWvMjDf0DfG6s0HnVjkwzbB8L7nueS8XWQF0TryT6dCGSvVxGBzXbrCD_Dw4vi4bZt3GPUWnPgW_8iPA"/>
+</div>
+<div class="glass-panel absolute bottom-6 left-6 right-6 p-6 rounded-DEFAULT translate-y-2 opacity-90 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+<div class="flex gap-2 mb-3">
+<span class="bg-primary-fixed-dim/30 text-primary font-label-sm text-[10px] uppercase tracking-wider px-3 py-1 rounded-full">Renovation</span>
+<span class="bg-primary-fixed-dim/30 text-primary font-label-sm text-[10px] uppercase tracking-wider px-3 py-1 rounded-full">Coral Gables</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Villa Serenity</h3>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="snap-center shrink-0 w-[85vw] md:w-[600px] relative group cursor-pointer">
+<div class="h-[400px] md:h-[500px] w-full rounded-DEFAULT overflow-hidden ambient-shadow bg-surface-container-lowest">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An elegant, modern minimalist commercial lobby space. High ceilings, large structural columns painted in a soft bone white, paired with low-profile, sophisticated lounge seating in deep navy and brushed gold accents. The lighting is architectural and precise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNyfO0GVhHlz5bipXPtXym443dObMh27ZNb3UoLbq3R4lc4VJy9b_hw3gEl5eDwHT8yUcbItcwsvvfp2EWUYcwamQbU-vEntK4nJdnijwIWzjPwxgmT69A83uXIFTGjFWZ4YJxxLkpm3_37YTrX3Gb2CC3GoqIHhHQ9wqgtHKiidNd57tVh0SaAdxcyNUowFNNowPbMGvAenHqtLDqxJF7hJgQneKFMFafvFwLIjdegzfY--WTeoxX0e9vszPDZRiOThjD_RWTRGc"/>
+</div>
+<div class="glass-panel absolute bottom-6 left-6 right-6 p-6 rounded-DEFAULT translate-y-2 opacity-90 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+<div class="flex gap-2 mb-3">
+<span class="bg-primary-fixed-dim/30 text-primary font-label-sm text-[10px] uppercase tracking-wider px-3 py-1 rounded-full">Commercial</span>
+<span class="bg-primary-fixed-dim/30 text-primary font-label-sm text-[10px] uppercase tracking-wider px-3 py-1 rounded-full">Brickell</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Lumina Tower</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Philosophy Bento Grid -->
+<section class="py-[128px] bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">Our Philosophy</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Design that speaks in whispers. We believe in the power of negative space, curated light, and uncompromising quality.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+<!-- Bento Item 1 -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-DEFAULT p-10 ambient-shadow flex flex-col justify-center relative overflow-hidden group">
+<div class="relative z-10 max-w-md">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">light_mode</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Sun-Drenched Elegance</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Harnessing Miami's unique natural light to create airy, expansive interiors that feel both grounded and ethereal.</p>
+</div>
+<div class="absolute right-0 bottom-0 w-1/2 h-full opacity-10 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none">
+<img class="w-full h-full object-cover mix-blend-multiply" data-alt="Abstract architectural photography focusing on a stark white wall with sharp, dramatic shadows cast by a large window frame, illustrating the concept of natural light and shadow play in modern minimalist interior design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGuJQAzpcdfx6BizOeqY-QH9AImp5aMHqWFeYvmkjjapDWX0DoG5sPbiyR-4hUz5NuQr6Zr8tPTnFlQPfkdFSNu70J4BPuoGUvAQr4XLdCSWWB-cC_fiidhpsVA4pV5JEwoewFon8nXRE77u38RBgsAjIaaPv9n_vbyrzmoH2UNEvq0QjxnBc5v5nS2Xw3aM78kEYwc9eYsyTM-5Za0_fnYK5A_7pCzKCLk_ehxr3Ml8UkZ9BB-0-JXUhWxiNOLMcxB5y9IpkGjQ0"/>
+</div>
+</div>
+<!-- Bento Item 2 -->
+<div class="bg-primary text-on-primary rounded-DEFAULT p-10 flex flex-col justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl mb-4">architecture</span>
+<h3 class="font-headline-md text-headline-md mb-3">Precision</h3>
+<ul class="space-y-3 font-body-md text-body-md text-on-primary/80">
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-secondary-fixed rotate-45"></span> Spatial Planning</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-secondary-fixed rotate-45"></span> Material Selection</li>
+<li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-secondary-fixed rotate-45"></span> Custom Millwork</li>
+</ul>
+</div>
+<!-- Bento Item 3 -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-10 ambient-shadow flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">chair</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Curated Sourcing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Sourcing rare and bespoke pieces to give your space an exclusive, editorial feel.</p>
+</div>
+<!-- Bento Item 4 -->
+<div class="md:col-span-2 relative rounded-DEFAULT overflow-hidden ambient-shadow">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A close-up, high-end detail shot of luxury interior materials. A beautiful piece of veined marble next to brushed brass hardware and a swatch of soft, bone-colored linen fabric, arranged aesthetically on a clean surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjttFxhSLS9c9cmOh9kpSa18-AXQF9PIjWk95ajCLB8mGANkEIjJnMQ7kgs4_r-sfpg5CwUXvrrAMFrOsDEhRDu56G7p9k3BDFJHoqADejOYz49bIGxu9cM0X3fNCyNzAsqOeomJXe2l5lSkpDOOVhzgYcKP9euHEb1haVjYiGVhKcCBMChtNOREikhEHI1OY_QkmHFyM8oD7xHoll35i38bFC16t8Kb3gHYU-Qwa60jpR2e8uwQI4Q1qMC_nfIfC9yatc2eF0Vsw"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent"></div>
+<div class="relative z-10 p-10 h-full flex flex-col justify-center max-w-md text-on-primary">
+<h3 class="font-headline-md text-headline-md mb-3">The Material Palette</h3>
+<p class="font-body-md text-body-md text-on-primary/90 mb-6">We focus on tactile, authentic materials that age gracefully and add quiet luxury to every touchpoint.</p>
+<button class="self-start border border-secondary-fixed text-secondary-fixed font-label-lg text-label-lg px-8 py-3 rounded-DEFAULT hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors tracking-widest uppercase">
+                                View Process
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quiz Invitation -->
+<section class="py-[160px] relative overflow-hidden">
+<div class="absolute inset-0 bg-surface-variant/50"></div>
+<div class="relative z-10 max-w-3xl mx-auto text-center px-margin-mobile">
+<span class="material-symbols-outlined text-secondary text-5xl mb-6 block">auto_awesome</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6">Discover Your Design Identity</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">Take our curated style assessment to begin articulating your vision for the perfect space.</p>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-12 py-4 rounded-DEFAULT hover:bg-primary-container transition-colors duration-300 tracking-widest uppercase ambient-shadow">
+                    Take The Quiz
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-6 pt-3 bg-surface/80 dark:bg-surface-container-high/80 backdrop-blur-md rounded-t-full shadow-[0_-4px_20px_rgba(0,32,70,0.05)]">
+<!-- Active Item (HOME) -->
+<div class="flex flex-col items-center justify-center text-primary dark:text-secondary-fixed font-semibold scale-110 transition-transform hover:opacity-100 transition-opacity duration-200 Active: scale-95 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-[10px]">HOME</span>
+</div>
+<!-- Inactive Items -->
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant opacity-70 hover:opacity-100 transition-opacity duration-200 cursor-pointer">
+<span class="material-symbols-outlined mb-1">grid_view</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-[10px]">PORTFOLIO</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant opacity-70 hover:opacity-100 transition-opacity duration-200 cursor-pointer">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-[10px]">QUIZ</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline dark:text-outline-variant opacity-70 hover:opacity-100 transition-opacity duration-200 cursor-pointer">
+<span class="material-symbols-outlined mb-1">calendar_month</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-[10px]">BOOKING</span>
+</div>
+</nav>
+<script>
+        // Simple subtle entrance animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section > div').forEach(el => {
+                if(!el.classList.contains('absolute')) {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(20px)';
+                    el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+                    observer.observe(el);
+                }
+            });
+        });
+    </script>
+</body></html>
