@@ -5,6 +5,8 @@ import { kanjiba, KANJIBA_COMMIT, MEASURED } from '../data/facts';
 
 import hwLight from '../assets/shots/kanji-handwriting-light.png';
 import hwDark from '../assets/shots/kanji-handwriting-dark.png';
+import rvLight from '../assets/shots/kanji-reveal-light.png';
+import rvDark from '../assets/shots/kanji-reveal-dark.png';
 import schLight from '../assets/shots/kanji-scheduler-light.png';
 import schDark from '../assets/shots/kanji-scheduler-dark.png';
 import sumLight from '../assets/shots/kanji-summary-light.png';
@@ -47,13 +49,11 @@ const ratio = 509_301 / 6_705_472;
     <header class="hero wrap" id="top" data-section>
       <div class="hero__grid">
         <div class="hero__text">
-          <p class="kicker">Kyoto University <b>·</b> Graduate student</p>
-          <h1 class="title">Eduardo Bogado</h1>
-          <p class="claim">I build models and apps that <span class="mark">show their evidence.</span></p>
+          <p class="byline"><span class="byline__name">Eduardo Bogado</span><span class="byline__role">Graduate student, Kyoto University</span></p>
+          <h1 class="title">I build models and apps that <span class="mark">show their evidence.</span></h1>
           <p class="lede">
-            My research predicts properties of <b>chemical compounds</b> with density functional theory and machine
-            learning: inputs chosen from the physics behind a property, and models that say how sure they are.
-            I also build the software I study with. Every number on this page comes with the command that reproduces it.
+            I study <b>chemical compounds</b> with density functional theory and machine learning, and I build the
+            software I study with. Every number on this page comes with the command that reproduces it.
           </p>
           <div class="actions">
             <a class="btn btn--primary" href={kanjiba.live}>
@@ -65,6 +65,14 @@ const ratio = 509_301 / 6_705_472;
               GitHub
             </a>
           </div>
+          <aside class="receipt" aria-label="Measured evidence">
+            <p class="receipt__head">Kanjiba, measured <b>·</b> {MEASURED}</p>
+            <dl>
+              <div><dt class="num">{f.kanji.value}</dt><dd>kanji, every one drawable<span class="source">decks/index.json</span></dd></div>
+              <div><dt class="num">{f.tests.value}</dt><dd>tests, all passing<span class="source">npm test</span></dd></div>
+              <div><dt class="num">{hw.after.value}</dt><dd>handwriting data<span class="source">gzip kanji.json</span></dd></div>
+            </dl>
+          </aside>
         </div>
         <div class="hero__visual">
           <Phone
@@ -72,17 +80,9 @@ const ratio = 509_301 / 6_705_472;
             dark={hwDark}
             eager
             hero
-            alt="Kanjiba on a phone: the prompt is the readings ド, ト, つち and the meaning soil; the character 土 has been drawn on the canvas and 土 is offered as the first suggestion."
-            caption="Kanjiba, handwriting on the phone. 土 drawn in three strokes; the recogniser offers it first."
+            alt="Kanjiba on a phone, question 3 of 15: the readings ヨウ, い.る, かなめ and the meaning need; main point. The character 要 has been drawn by hand on the canvas and the recogniser offers 要 first among ten suggestions."
+            caption="Kanjiba: 要 drawn by hand, and the recogniser offers it first."
           />
-          <aside class="receipt" aria-label="Measured evidence">
-            <p class="receipt__head">Measured <b>·</b> {MEASURED}</p>
-            <dl>
-              <div><dt class="num">{f.kanji.value}</dt><dd>kanji, all drawable<span class="source">decks/index.json</span></dd></div>
-              <div><dt class="num">{f.tests.value}</dt><dd>tests passing<span class="source">npm test</span></dd></div>
-              <div><dt class="num">{hw.after.value}</dt><dd>handwriting data<span class="source">gzip kanji.json</span></dd></div>
-            </dl>
-          </aside>
         </div>
       </div>
 
@@ -203,13 +203,13 @@ const ratio = 509_301 / 6_705_472;
 
         <div class="block">
           <div class="phones">
-            <Phone light={hwLight} dark={hwDark} alt="Kanjiba handwriting screen with 土 drawn and ten suggested characters." caption="Answer: draw it, type it, or pick from four." />
-            <Phone light={schLight} dark={schDark} alt="Kanjiba scheduler screen: a calibration table comparing predicted recall with what happened, and a sentence saying the schedule asks about 36 points too late." caption="Reschedule: the calibration screen says in a sentence whether the model is aimed right." />
             <Phone light={sumLight} dark={sumDark} alt="Kanjiba end of round: 16 right, 2 missed, 18 asked, and the next round introduces 10 new items instead of 8." caption="Pick: a round that went well earns more new words next time." />
+            <Phone light={rvLight} dark={rvDark} alt="Kanjiba after a handwritten answer: Correct, with the character 要, its readings and meaning, the counter at 3 correct, and a Next button." caption="Grade: the answer is marked, with the character, readings and meaning in one place." />
+            <Phone light={schLight} dark={schDark} alt="Kanjiba scheduler screen: a calibration table comparing predicted recall with what happened, and a sentence saying the schedule asks about 36 points too late." caption="Reschedule: the calibration screen says in a sentence whether the model is aimed right." />
           </div>
           <div class="strip" data-s>
             <div><h3>What is shown</h3><p>Kanjiba's own preview harness, no account and no live data. Practice numbers in these screens are fixtures.</p></div>
-            <div><h3 class="v">Verdict</h3><p>Every kanji in the corpus can be drawn, and the test suite passes: 389 of 389 at commit <code>{KANJIBA_COMMIT}</code>.</p></div>
+            <div><h3 class="v">Verdict</h3><p>Every kanji in the corpus can be drawn, and the test suite passes: {f.tests.value} of {f.tests.value} at commit <code>{KANJIBA_COMMIT}</code>.</p></div>
           </div>
           <div class="links">
             <a class="btn btn--primary" href={kanjiba.live}>Open Kanjiba</a>
@@ -226,9 +226,9 @@ const ratio = 509_301 / 6_705_472;
           <p class="kicker">03 <b>·</b> Case study <b>·</b> Nexo</p>
           <h2 class="claim" id="nexo-h">One list for what is due, what is drafted, and what needs an answer</h2>
           <p class="lede">
-            Nexo is the assistant I run my week from. A background loop turns new mail and calendar entries into cards that
-            say what is needed, drafts the replies, and checks that every dated card has a calendar entry. The phone app shows
-            today, the thread behind each card, and drafts ready to copy. <b>Nothing is sent without my say-so.</b>
+            Nexo is the assistant I run my week from. A background loop turns new mail and calendar entries into cards
+            that say what is needed, and drafts the replies. The phone app shows today, the thread behind each card, and
+            the drafts. <b>It sends on its own only where I have said it may.</b>
           </p>
         </div>
         <div class="case" data-s>
@@ -253,7 +253,7 @@ const ratio = 509_301 / 6_705_472;
           <div class="phones">
             <Phone app="nexo" light={todayLight} dark={todayDark} alt="Nexo Today screen with invented data: a call button, one prompt to paste, a delayed train line, weather, and an assignment due in 17 days." caption="Today: what needs you, with the weather and the trains." />
             <Phone app="nexo" light={threadLight} dark={threadDark} alt="Nexo card thread with invented data: reply to the bookshop about the order, a checklist of things to bring, and a question with three quick replies." caption="A card: what to bring, and the one question for you." />
-            <Phone app="nexo" light={draftsLight} dark={draftsDark} alt="Nexo drafts screen with invented data: a reply to an order, ready to copy or send." caption="Drafts: written, ready to copy, never sent on their own." />
+            <Phone app="nexo" light={draftsLight} dark={draftsDark} alt="Nexo drafts screen with invented data: a reply to an order, ready to copy or send." caption="Drafts: written, ready to copy or send." />
           </div>
           <div class="strip" data-s>
             <div><h3>What is shown</h3><p>Nexo's preview harness with invented cards, drafts, people and places. No real data appears in these screens.</p></div>
@@ -268,18 +268,18 @@ const ratio = 509_301 / 6_705_472;
       <div class="wrap">
         <div class="slide__head" data-s>
           <p class="kicker">04 <b>·</b> Research <b>·</b> Kyoto University</p>
-          <h2 class="claim" id="research-h">Predicting chemical compounds from the mechanism, not just the shape</h2>
+          <h2 class="claim" id="research-h">Predicting chemical properties from the mechanism, not just the shape</h2>
           <p class="lede">
-            I predict physicochemical and drug-related properties of chemical compounds with density functional theory (DFT)
-            and machine learning. The inputs are chosen from the physical mechanism behind a property, for example a computed
-            electron affinity, rather than from structure patterns alone, and the models are built to say how sure they are.
+            I predict physicochemical and drug-related properties of <b>chemical compounds</b> with density functional
+            theory (DFT) and machine learning. The approach is <b>mechanism-aware</b>: inputs come from the physics behind a
+            property, not from structure patterns alone.
           </p>
         </div>
         <ol class="chain" data-s>
           <li><b>Mechanism</b><span>What physically drives the property</span></li>
-          <li><b>DFT</b><span>Compute the quantity that mechanism depends on</span></li>
+          <li><b>DFT</b><span>Compute the quantity it depends on, such as an electron affinity</span></li>
           <li><b>Model</b><span>Learn from it, next to the usual structure features</span></li>
-          <li><b>Prediction ± certainty</b><span>An answer with an honest error bar</span></li>
+          <li><b>Prediction ± certainty</b><span>Models built to say how sure they are</span></li>
         </ol>
       </div>
     </section>
