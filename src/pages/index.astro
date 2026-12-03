@@ -1,39 +1,357 @@
 ---
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Projects from "../components/Projects.astro";
-import Experience from "../components/Experience.astro";
-import Education from "../components/Education.astro";
-import Footer from "../components/Footer.astro";
-import { siteConfig } from "../config";
-import "../styles/global.css";
----
+import Base from '../layouts/Base.astro';
+import Phone from '../components/Phone.astro';
+import { kanjiba, KANJIBA_COMMIT, MEASURED } from '../data/facts';
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={siteConfig.description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
-      rel="stylesheet"
-    />
-    <title>{siteConfig.name} - {siteConfig.title}</title>
-  </head>
-  <body>
-    <Header />
-    <section>
-      <Hero />
-      <About />
-      <Projects />
-      <Experience />
-      <Education />
+import hwLight from '../assets/shots/kanji-handwriting-light.png';
+import hwDark from '../assets/shots/kanji-handwriting-dark.png';
+import schLight from '../assets/shots/kanji-scheduler-light.png';
+import schDark from '../assets/shots/kanji-scheduler-dark.png';
+import sumLight from '../assets/shots/kanji-summary-light.png';
+import sumDark from '../assets/shots/kanji-summary-dark.png';
+import todayLight from '../assets/shots/nexo-today-light.png';
+import todayDark from '../assets/shots/nexo-today-dark.png';
+import threadLight from '../assets/shots/nexo-thread-light.png';
+import threadDark from '../assets/shots/nexo-thread-dark.png';
+import draftsLight from '../assets/shots/nexo-drafts-light.png';
+import draftsDark from '../assets/shots/nexo-drafts-dark.png';
+
+const GITHUB = 'https://github.com/eduardob999';
+const sections = [
+  { id: 'top', label: 'Intro' },
+  { id: 'kanjiba', label: 'Kanjiba' },
+  { id: 'how', label: 'How it works' },
+  { id: 'nexo', label: 'Nexo' },
+  { id: 'research', label: 'Research' },
+  { id: 'more', label: 'More' },
+];
+const f = kanjiba.facts;
+const hw = kanjiba.handwriting;
+const ratio = 509_301 / 6_705_472;
+---
+<Base
+  title="Eduardo Bogado: models and apps that show their evidence"
+  description="Graduate student at Kyoto University. Machine learning for chemical compounds, and Kanjiba, an offline kanji trainer that schedules by a memory model fitted to you."
+>
+  <nav class="rail" aria-label="Sections of this page">
+    <div class="wrap rail__inner">
+      <a class="rail__name" href="#top">Eduardo Bogado</a>
+      {sections.map((s) => (
+        <a class="rail__seg" href={`#${s.id}`} data-rail={s.id}><i aria-hidden="true"></i><span>{s.label}</span></a>
+      ))}
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- 0. Intro: name, claim, research, and a map of the page -->
+    <header class="hero wrap" id="top" data-section>
+      <div class="hero__grid">
+        <div class="hero__text">
+          <p class="kicker">Kyoto University <b>·</b> Graduate student</p>
+          <h1 class="title">Eduardo Bogado</h1>
+          <p class="claim">I build models and apps that <span class="mark">show their evidence.</span></p>
+          <p class="lede">
+            My research predicts properties of <b>chemical compounds</b> with density functional theory and machine
+            learning: inputs chosen from the physics behind a property, and models that say how sure they are.
+            I also build the software I study with. Every number on this page comes with the command that reproduces it.
+          </p>
+          <div class="actions">
+            <a class="btn btn--primary" href={kanjiba.live}>
+              Open Kanjiba
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <a class="btn" href={GITHUB}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" /></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <Phone
+            light={hwLight}
+            dark={hwDark}
+            eager
+            hero
+            alt="Kanjiba on a phone: the prompt is the readings ド, ト, つち and the meaning soil; the character 土 has been drawn on the canvas and 土 is offered as the first suggestion."
+            caption="Kanjiba, handwriting on the phone. 土 drawn in three strokes; the recogniser offers it first."
+          />
+          <aside class="receipt" aria-label="Measured evidence">
+            <p class="receipt__head">Measured <b>·</b> {MEASURED}</p>
+            <dl>
+              <div><dt class="num">{f.kanji.value}</dt><dd>kanji, all drawable<span class="source">decks/index.json</span></dd></div>
+              <div><dt class="num">{f.tests.value}</dt><dd>tests passing<span class="source">npm test</span></dd></div>
+              <div><dt class="num">{hw.after.value}</dt><dd>handwriting data<span class="source">gzip kanji.json</span></dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+
+      <nav class="map" aria-label="What this page shows">
+        <a href="#kanjiba" data-app="kanjiba"><span class="map__n">1</span><span class="map__t">Kanjiba</span><span class="map__d">A kanji trainer that fits its schedule to you</span></a>
+        <a href="#how" data-app="flow"><span class="map__n">2</span><span class="map__t">How a round works</span><span class="map__d">Five steps from the due list to the next interval</span></a>
+        <a href="#nexo" data-app="nexo"><span class="map__n">3</span><span class="map__t">Nexo</span><span class="map__d">One list for what is due, drafted and waiting</span></a>
+        <a href="#research" data-app="research"><span class="map__n">4</span><span class="map__t">Research</span><span class="map__d">Mechanism-aware models of chemical compounds</span></a>
+      </nav>
+    </header>
+
+    <!-- 1. Kanjiba: the lead case study -->
+    <section class="slide" id="kanjiba" data-app="kanjiba" data-section aria-labelledby="kanjiba-h">
+      <div class="wrap">
+        <div class="slide__head" data-s>
+          <p class="kicker">01 <b>·</b> Case study <b>·</b> Kanjiba</p>
+          <h2 class="claim" id="kanjiba-h">A kanji trainer that works out what you are about to forget</h2>
+          <p class="lede">
+            Kanjiba is an installable web app for the kanji and vocabulary of the JLPT lists. It asks what is due first,
+            brings in new words at the pace its memory model thinks you can carry, and keeps working with no connection.
+          </p>
+        </div>
+
+        <div class="evidence" data-s>
+          {Object.values(f).map((x) => (
+            <div class="fact">
+              <span class="fact__v">{x.value}</span>
+              <span class="fact__l">{x.label}</span>
+              <p class="source">{x.source}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="case" data-s>
+          <section>
+            <h3 class="kicker">Problem</h3>
+            <p>Its predecessor was a command-line trainer tied to one computer. Studying happens on a phone, on a train, often offline, and Japanese input is the one thing you cannot assume about a device.</p>
+          </section>
+          <section>
+            <h3 class="kicker">Constraints</h3>
+            <p>One person builds and runs it: a static site and a hosted database, no server of its own. It must work offline, on a phone, with whatever Japanese input that phone has.</p>
+          </section>
+          <section>
+            <h3 class="kicker">Trade-offs</h3>
+            <p>Handwriting is recognised on the phone instead of by a service, so its data had to shrink. A new version waits for you to accept it rather than swapping code in the middle of a quiz.</p>
+          </section>
+          <section>
+            <h3 class="kicker">Outcome</h3>
+            <p>Four question types, three ways to answer, and one practice screen that never runs out. Offline is proved, not assumed: <code>npm run offline</code> primes the cache, stops the server and reloads.</p>
+          </section>
+        </div>
+
+        <div class="block split" data-s>
+          <div class="prose">
+            <p class="kicker">Handwriting, measured</p>
+            <h3 class="claim claim--sub">6.7 MB of stroke data became a 509 kB download</h3>
+            <p>
+              The reference patterns behind the recogniser are published with fourteen decimal places for a position on a
+              256-pixel grid. <b>Rounding to whole pixels loses nothing a distance matcher can see.</b> The file is fetched the
+              first time you draw, then cached; someone who never draws never downloads it.
+            </p>
+            <p class="credit">
+              Recogniser ported from <a href="https://github.com/asdfjkl/kanjicanvas">Kanji Canvas</a> (MIT); missing characters
+              generated from <a href="https://kanjivg.tagaini.net/">KanjiVG</a> (CC BY-SA 3.0).
+            </p>
+          </div>
+          <div class="bars" role="img" aria-label={`Bar chart: 6.7 MB published, 509 kB downloaded, ${Math.round(ratio * 100)} percent of the original.`}>
+            <div class="bar">
+              <div class="bar__row"><span class="bar__v num">{hw.before.value}</span><span class="bar__l">{hw.before.label}</span></div>
+              <div class="bar__track"><div class="bar__fill" style="width: 100%"></div></div>
+              <p class="source">{hw.before.source}</p>
+            </div>
+            <div class="bar bar--after">
+              <div class="bar__row"><span class="bar__v num">{hw.after.value}</span><span class="bar__l">{hw.after.label}</span></div>
+              <div class="bar__track"><div class="bar__fill" style={`width: ${(ratio * 100).toFixed(1)}%`}></div></div>
+              <p class="source">{hw.after.source}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <Footer />
-  </body>
-</html>
+
+    <!-- 2. How a round works: an HTML flow, never an image of text -->
+    <section class="slide" id="how" data-app="kanjiba" data-section aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="slide__head" data-s>
+          <p class="kicker">02 <b>·</b> How a round works</p>
+          <h2 class="claim" id="how-h">Five steps from the due list to the next interval</h2>
+          <p class="lede">The scheduler is <b>FSRS</b>, a published model of forgetting. Kanjiba starts from its published averages and refits it to you.</p>
+        </div>
+        <ol class="flow" data-s>
+          <li>
+            <h3>Pick</h3>
+            <p>What is due comes first, most overdue first. Then new words, common before obscure, at a pace earned by finishing rounds accurately.</p>
+            <span class="io">due list → round</span>
+          </li>
+          <li>
+            <h3>Ask</h3>
+            <p>Reading, writing, fill in the blank or listening. Question types alternate, and each is scheduled as it would be in its own mode.</p>
+            <span class="io">word → question</span>
+          </li>
+          <li>
+            <h3>Answer</h3>
+            <p>Keyboard, handwriting, or four choices picked for how easily they are confused with the answer.</p>
+            <span class="io">keys · strokes · tap</span>
+          </li>
+          <li>
+            <h3>Grade</h3>
+            <p>Right or wrong, and how fast against your own pace for that question and input. A miss is written out once before moving on.</p>
+            <span class="io">answer + time → grade</span>
+          </li>
+          <li>
+            <h3>Reschedule</h3>
+            <p>FSRS sets the next interval. Its weights are refitted per mode from your own reviews and adopted only if they hold up on reviews kept aside.</p>
+            <span class="io">grade → next date</span>
+          </li>
+        </ol>
+
+        <div class="block">
+          <div class="phones">
+            <Phone light={hwLight} dark={hwDark} alt="Kanjiba handwriting screen with 土 drawn and ten suggested characters." caption="Answer: draw it, type it, or pick from four." />
+            <Phone light={schLight} dark={schDark} alt="Kanjiba scheduler screen: a calibration table comparing predicted recall with what happened, and a sentence saying the schedule asks about 36 points too late." caption="Reschedule: the calibration screen says in a sentence whether the model is aimed right." />
+            <Phone light={sumLight} dark={sumDark} alt="Kanjiba end of round: 16 right, 2 missed, 18 asked, and the next round introduces 10 new items instead of 8." caption="Pick: a round that went well earns more new words next time." />
+          </div>
+          <div class="strip" data-s>
+            <div><h3>What is shown</h3><p>Kanjiba's own preview harness, no account and no live data. Practice numbers in these screens are fixtures.</p></div>
+            <div><h3 class="v">Verdict</h3><p>Every kanji in the corpus can be drawn, and the test suite passes: 389 of 389 at commit <code>{KANJIBA_COMMIT}</code>.</p></div>
+          </div>
+          <div class="links">
+            <a class="btn btn--primary" href={kanjiba.live}>Open Kanjiba</a>
+            <a class="btn" href={kanjiba.repo}>Source on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Nexo: short case study, invented data only -->
+    <section class="slide" id="nexo" data-app="nexo" data-section aria-labelledby="nexo-h">
+      <div class="wrap">
+        <div class="slide__head" data-s>
+          <p class="kicker">03 <b>·</b> Case study <b>·</b> Nexo</p>
+          <h2 class="claim" id="nexo-h">One list for what is due, what is drafted, and what needs an answer</h2>
+          <p class="lede">
+            Nexo is the assistant I run my week from. A background loop turns new mail and calendar entries into cards that
+            say what is needed, drafts the replies, and checks that every dated card has a calendar entry. The phone app shows
+            today, the thread behind each card, and drafts ready to copy. <b>Nothing is sent without my say-so.</b>
+          </p>
+        </div>
+        <div class="case" data-s>
+          <section>
+            <h3 class="kicker">Problem</h3>
+            <p>Deadlines arrive by mail in two languages, appointments live in a calendar, and the reminder that matters is the one that says where to go and what to bring.</p>
+          </section>
+          <section>
+            <h3 class="kicker">Constraints</h3>
+            <p>Private data, one user, a phone in one hand. A card says what is true now and what to do, never how the assistant got there.</p>
+          </section>
+          <section>
+            <h3 class="kicker">Trade-offs</h3>
+            <p>Drafts instead of automatic replies. Rules are checked by scripts, not remembered: a dated card without a calendar entry is reported, not trusted.</p>
+          </section>
+          <section>
+            <h3 class="kicker">Outcome</h3>
+            <p>An installable app with Today, threads, drafts and trips, and a loop that runs on its own. It holds personal integrations, so it is a tool, not a product.</p>
+          </section>
+        </div>
+        <div class="block">
+          <div class="phones">
+            <Phone app="nexo" light={todayLight} dark={todayDark} alt="Nexo Today screen with invented data: a call button, one prompt to paste, a delayed train line, weather, and an assignment due in 17 days." caption="Today: what needs you, with the weather and the trains." />
+            <Phone app="nexo" light={threadLight} dark={threadDark} alt="Nexo card thread with invented data: reply to the bookshop about the order, a checklist of things to bring, and a question with three quick replies." caption="A card: what to bring, and the one question for you." />
+            <Phone app="nexo" light={draftsLight} dark={draftsDark} alt="Nexo drafts screen with invented data: a reply to an order, ready to copy or send." caption="Drafts: written, ready to copy, never sent on their own." />
+          </div>
+          <div class="strip" data-s>
+            <div><h3>What is shown</h3><p>Nexo's preview harness with invented cards, drafts, people and places. No real data appears in these screens.</p></div>
+            <div><h3 class="v">Verdict</h3><p>In daily use as a private tool. Not offered to others: it would need multi-user sign-in and its integrations removed first.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Research -->
+    <section class="slide" id="research" data-app="research" data-section aria-labelledby="research-h">
+      <div class="wrap">
+        <div class="slide__head" data-s>
+          <p class="kicker">04 <b>·</b> Research <b>·</b> Kyoto University</p>
+          <h2 class="claim" id="research-h">Predicting chemical compounds from the mechanism, not just the shape</h2>
+          <p class="lede">
+            I predict physicochemical and drug-related properties of chemical compounds with density functional theory (DFT)
+            and machine learning. The inputs are chosen from the physical mechanism behind a property, for example a computed
+            electron affinity, rather than from structure patterns alone, and the models are built to say how sure they are.
+          </p>
+        </div>
+        <ol class="chain" data-s>
+          <li><b>Mechanism</b><span>What physically drives the property</span></li>
+          <li><b>DFT</b><span>Compute the quantity that mechanism depends on</span></li>
+          <li><b>Model</b><span>Learn from it, next to the usual structure features</span></li>
+          <li><b>Prediction ± certainty</b><span>An answer with an honest error bar</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Smaller tools -->
+    <section class="slide" id="more" data-section aria-labelledby="more-h">
+      <div class="wrap">
+        <div class="slide__head" data-s>
+          <p class="kicker">05 <b>·</b> Also</p>
+          <h2 class="claim claim--sub" id="more-h">Smaller tools</h2>
+        </div>
+        <ul class="rows" data-s>
+          <li>
+            <b>GRE Quant</b>
+            <p>Spaced-repetition practice for the GRE quantitative section, in one HTML file that works offline.</p>
+            <span class="tag">Private study tool</span>
+          </li>
+          <li>
+            <b>kanji-practice-app</b>
+            <p>The command-line kanji trainer that Kanjiba replaced. It still installs and runs.</p>
+            <a href="https://github.com/eduardob999/kanji-practice-app">Source</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div>
+        <p class="foot__name">Eduardo Bogado</p>
+        <p>Graduate student, Kyoto University. <a href={GITHUB}>github.com/eduardob999</a></p>
+        <p class="source source--plain">Numbers measured {MEASURED} at kanji-app {KANJIBA_COMMIT}.</p>
+      </div>
+      <p class="credit">
+        Built with Astro, set in Space Grotesk and Inter. Started from the{' '}
+        <a href="https://github.com/RyanFitzgerald/devportfolio">DevPortfolio</a> template (MIT).
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Marks the page as scripted (for the staged reveal), lights the rail segment of the section in view,
+    // and reveals blocks as they scroll in. No third-party code, no storage, no network.
+    document.documentElement.classList.add('js');
+    const segs = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-rail]'));
+    const order = segs.map((s) => s.dataset.rail ?? '');
+    const setCurrent = (id: string) => {
+      const at = order.indexOf(id);
+      segs.forEach((s, i) => {
+        s.setAttribute('aria-current', i === at ? 'true' : 'false');
+        if (i < at) s.setAttribute('data-done', ''); else s.removeAttribute('data-done');
+      });
+    };
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
+    const pick = () => {
+      const line = window.innerHeight * 0.35;
+      let current = sections[0]?.id ?? 'top';
+      for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.at(-1)?.id ?? current;
+      setCurrent(current);
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { pick(); ticking = false; });
+    }, { passive: true });
+    pick();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-s]').forEach((el) => io.observe(el));
+  </script>
+</Base>

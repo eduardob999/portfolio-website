@@ -1,0 +1,41 @@
+---
+/**
+ * A phone-sized screenshot that follows the reader's colour scheme: the light capture in light mode,
+ * the dark capture in dark mode. Both are real renders of the app (preview harness, 430 x 932, 2x).
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  light: ImageMetadata;
+  dark: ImageMetadata;
+  alt: string;
+  caption?: string;
+  eager?: boolean;
+  app?: 'kanjiba' | 'nexo';
+  hero?: boolean;
+}
+const { light, dark, alt, caption, eager = false, app = 'kanjiba', hero = false } = Astro.props;
+const widths = [430, 860];
+const sizes = '(min-width: 1100px) 300px, (min-width: 720px) 30vw, 78vw';
+const build = async (src: ImageMetadata, format: 'avif' | 'webp') => {
+  const out = await Promise.all(widths.map((w) => getImage({ src, width: w, format, quality: 78 })));
+  return out.map((o, i) => `${o.src} ${widths[i]}w`).join(', ');
+};
+const [lAvif, lWebp, dAvif, dWebp] = await Promise.all([
+  build(light, 'avif'), build(light, 'webp'), build(dark, 'avif'), build(dark, 'webp'),
+]);
+const fallback = await getImage({ src: light, width: 430, format: 'png' });
+---
+<figure class:list={["phone", { hero__phone: hero }]} data-app={app}>
+  <div class="phone__frame">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" type="image/avif" srcset={dAvif} sizes={sizes} />
+      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset={dWebp} sizes={sizes} />
+      <source type="image/avif" srcset={lAvif} sizes={sizes} />
+      <source type="image/webp" srcset={lWebp} sizes={sizes} />
+      <img src={fallback.src} width="430" height="932" alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} />
+    </picture>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
