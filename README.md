@@ -1,6 +1,10 @@
+# portfolio-website
+
+## Template README (DevPortfolio)
+
 <img width="1943" height="1093" alt="image" src="https://github.com/user-attachments/assets/cc2ff955-17c2-48c7-81c8-479a0f061850" />
 
-# DevPortfolio Template
+## DevPortfolio Template
 
 A modern, minimalist portfolio template built with Astro and Tailwind CSS. Perfect for developers looking to showcase their skills, experience, and projects in a clean, professional way.
 
@@ -12,20 +16,20 @@ This template also comes with `CLAUDE.md` and `.cursor/rules` files for easy int
 > For questions and updates, feel free to reach out on [**X (Twitter)**](https://x.com/rfitzio).  
 > If you've built and published your personal site with this template, I'd love to see it! Send me a DM 🚀
 
-## Preview
+### Preview
 
 To view a live preview of the site, [click here](https://ryanfitzgerald.github.io/devportfolio/).
 
-## Built With
+### Built With
 
 - **[Astro](https://astro.build/)** - Static site generator for modern web apps
 - **[Tailwind CSS v4](https://tailwindcss.com/)** - Utility-first CSS framework
 - **[Tabler Icons](https://tabler.io/icons)** - Free and open source icons
 - **TypeScript** - For type-safe configuration
 
-## Updating the Template
+### Updating the Template
 
-### Configuration
+#### Configuration
 
 The template is designed to be easily customizable through the `src/config.ts` file. This single file controls:
 
@@ -40,11 +44,11 @@ The template is designed to be easily customizable through the `src/config.ts` f
 
 If skills, projects, experience, or education are removed from the config, those sections will be hidden entirely.
 
-### Example structures
+#### Example structures
 
 Here's what the config data structure looks like for each section:
 
-#### Basic Information
+##### Basic Information
 ```typescript
 name: "Your Name",
 title: "Your Job Title",
@@ -52,7 +56,7 @@ description: "Brief site description",
 accentColor: "#1d4ed8", // Hex color for theme
 ```
 
-#### Social Links (all optional)
+##### Social Links (all optional)
 ```typescript
 social: {
   email: "your-email@example.com",
@@ -62,17 +66,17 @@ social: {
 }
 ```
 
-#### About Section
+##### About Section
 ```typescript
 aboutMe: "A paragraph describing yourself, your background, interests, and what you're passionate about. This appears in the About section of your portfolio."
 ```
 
-#### Skills
+##### Skills
 ```typescript
 skills: ["JavaScript", "React", "Node.js", "Python", "AWS", "Docker"]
 ```
 
-#### Projects
+##### Projects
 ```typescript
 projects: [
   {
@@ -84,7 +88,7 @@ projects: [
 ]
 ```
 
-#### Experience
+##### Experience
 ```typescript
 experience: [
   {
@@ -100,7 +104,7 @@ experience: [
 ]
 ```
 
-#### Education
+##### Education
 ```typescript
 education: [
   {
@@ -116,11 +120,11 @@ education: [
 ]
 ```
 
-### Icons
+#### Icons
 
 The template uses [Tabler Icons](https://tabler.io/icons) for all icons. If you wish to add more icons and have it look consistent with what's already there, you can browse through their extensive icon library.
 
-## Project Structure
+### Project Structure
 
 ```
 devportfolio/
@@ -146,7 +150,7 @@ devportfolio/
 └── tsconfig.json            # TypeScript configuration
 ```
 
-## Local Development
+### Local Development
 
 If you'd like to run it locally:
 
@@ -162,7 +166,7 @@ After that, start up the Astro dev server with:
 npm run dev
 ```
 
-## Deployment
+### Deployment
 
 The template can be deployed to any static hosting service easily (and in most cases, completely free). Here are some options:
 
@@ -174,14 +178,14 @@ The template can be deployed to any static hosting service easily (and in most c
 
 Want to deploy somewhere else? Find more guides [here](https://docs.astro.build/en/guides/deploy/).
 
-## Changelog
+### Changelog
 
 To view the changelog, see CHANGELOG.md.
 
-## License
+### License
 
 This project is fully and completely MIT. See LICENSE.md.
 
-## Questions?
+### Questions?
 
 Feel free to reach out on [X (Twitter)](https://x.com/rfitzio) if you have any questions or need help.
