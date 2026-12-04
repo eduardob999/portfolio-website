@@ -6,7 +6,7 @@
  */
 export type Fact = { value: string; label: string; source: string };
 
-export const KANJIBA_COMMIT = '1157a59';
+export const KANJIBA_COMMIT = 'e5f0bf0';
 export const MEASURED = '4 Dec 2026';
 
 export const kanjiba = {
@@ -15,7 +15,7 @@ export const kanjiba = {
   facts: {
     kanji: { value: '2,211', label: 'kanji, every JLPT level', source: 'decks/index.json, kanji counts' },
     words: { value: '7,526', label: 'words, each with its reading', source: 'decks/index.json, vocab counts' },
-    tests: { value: '404', label: 'automated tests, all passing', source: 'npm test → 31 files, 404 passed' },
+    tests: { value: '418', label: 'automated tests, all passing', source: 'npm test → 32 files, 418 passed' },
     drawable: { value: '0', label: 'kanji you cannot draw', source: 'strokes/unsupported.json → []' },
   } satisfies Record<string, Fact>,
   handwriting: {
