@@ -6,8 +6,8 @@
  */
 export type Fact = { value: string; label: string; source: string };
 
-export const KANJIBA_COMMIT = 'e5f0bf0';
-export const MEASURED = '4 Dec 2026';
+export const KANJIBA_COMMIT = '808ca3d';
+export const MEASURED = '31 Dec 2026';
 
 export const kanjiba = {
   live: 'https://eduardob999.github.io/kanji-app/',
@@ -15,11 +15,16 @@ export const kanjiba = {
   facts: {
     kanji: { value: '2,211', label: 'kanji, every JLPT level', source: 'decks/index.json, kanji counts' },
     words: { value: '7,526', label: 'words, each with its reading', source: 'decks/index.json, vocab counts' },
-    tests: { value: '418', label: 'automated tests, all passing', source: 'npm test → 32 files, 418 passed' },
-    drawable: { value: '0', label: 'kanji you cannot draw', source: 'strokes/unsupported.json → []' },
+    tests: { value: '553', label: 'automated tests, all passing', source: 'npm test → 49 files, 553 passed' },
+    drawable: { value: '0', label: 'kanji you cannot draw', source: 'strokes/unsupported.json, characters → []' },
   } satisfies Record<string, Fact>,
   handwriting: {
     before: { value: '6.7 MB', label: 'reference patterns as published', source: 'kanjicanvas ref-patterns.js, 6,705,472 bytes' },
     after: { value: '509 kB', label: 'what the phone downloads, once', source: 'gzip -c public/strokes/kanji.json | wc -c → 509,301' },
   } satisfies Record<string, Fact>,
+} as const;
+
+export const jlpt = {
+  live: 'https://eduardob999.github.io/jlpt-app/',
+  repo: 'https://github.com/eduardob999/jlpt-app',
 } as const;

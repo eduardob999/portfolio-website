@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Phone from '../components/Phone.astro';
-import { kanjiba, KANJIBA_COMMIT, MEASURED } from '../data/facts';
+import { kanjiba, KANJIBA_COMMIT, MEASURED, jlpt } from '../data/facts';
 
 import hwLight from '../assets/shots/kanji-handwriting-light.png';
 import hwDark from '../assets/shots/kanji-handwriting-dark.png';
@@ -65,6 +65,7 @@ const ratio = 509_301 / 6_705_472;
               GitHub
             </a>
           </div>
+          <p class="acct">Kanjiba asks for a Google account, to keep your progress. <a href={jlpt.live}>Try JLPT</a>, my grammar trainer, with no account.</p>
           <aside class="receipt" aria-label="Measured evidence">
             <p class="receipt__head">Kanjiba, measured <b>·</b> {MEASURED}</p>
             <dl>
@@ -292,6 +293,11 @@ const ratio = 509_301 / 6_705_472;
           <h2 class="claim claim--sub" id="more-h">Smaller tools</h2>
         </div>
         <ul class="rows" data-s>
+          <li>
+            <b>JLPT</b>
+            <p>Grammar, keigo and sentence-order drills for the Japanese exam. It opens on a question, with no account, and works offline.</p>
+            <a href={jlpt.live}>Open</a>
+          </li>
           <li>
             <b>GRE Quant</b>
             <p>Spaced-repetition practice for the GRE quantitative section, in one HTML file that works offline.</p>

@@ -4,7 +4,7 @@
  *   npm run build && npm run audit                       # starts `astro preview` itself on :4329
  *   AUDIT_URL=https://eduardob999.github.io/portfolio-website/ npm run audit   # the live site
  *
- * At 390x844 and 1440x900, light and dark: saves a viewport PNG and a full-page PNG to .ui/, and fails on
+ * At 390x844, 768x1024 and 1440x900, light and dark: saves a viewport PNG and a full-page PNG to .ui/, and fails on
  * a console error, a failed request, more or fewer than one h1, an image without alt text, sideways scroll,
  * text under 12 px, a control smaller than 44 px, or a text/background pair under WCAG AA.
  * Set CHROME to use another Chromium; the default is the one Playwright installed on this machine.
@@ -31,7 +31,7 @@ if (!url) {
 }
 const tag = process.env.AUDIT_URL ? 'live' : 'local';
 
-const sizes = [[390, 844], [1440, 900]];
+const sizes = [[390, 844], [768, 1024], [1440, 900]];
 const schemes = ['light', 'dark'];
 const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--disable-gpu'] });
 const failures = [];

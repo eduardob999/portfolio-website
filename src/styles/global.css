@@ -267,6 +267,7 @@ code {
 .phone { margin: 0; width: min(78vw, 320px); display: flex; flex-direction: column; gap: 14px; }
 @media (max-width: 959px) { .hero__phone.phone { width: min(78vw, 340px); } }
 .phones .phone { width: min(78vw, 330px); }
+@media (min-width: 720px) { .phones .phone { width: min(100%, 330px); } }
 .phone__frame {
   padding: 7px; border-radius: 44px; background: #0d1b2a;
   box-shadow: 0 0 0 1px var(--eco-line);
@@ -322,6 +323,8 @@ code {
 @media (min-width: 720px) { .block { margin-top: 104px; } }
 .block__head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; max-width: 900px; }
 
+.acct { margin: 14px 0 0; font-size: 15px; color: var(--eco-ink-2); max-width: 44ch; }
+.acct a { font-weight: 600; text-underline-offset: 4px; display: inline-block; padding-block: 11px; margin-block: -11px; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 .credit { margin-top: 18px; font-size: 13.5px; color: var(--eco-muted); line-height: 1.5; }
 .foot p.credit { font-size: 13.5px; color: var(--eco-muted); max-width: 46ch; }
@@ -372,5 +375,12 @@ code {
 .js [data-s] { opacity: 0; transform: translateY(var(--eco-shift-reveal)); transition: opacity var(--eco-dur-reveal) ease, transform var(--eco-dur-reveal) ease; }
 .js [data-s].on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js [data-s] { opacity: 1; transform: none; transition: none; } }
-@media print { .rail { display: none; } .js [data-s] { opacity: 1; transform: none; } }
+@media print {
+  .rail, .phones, .hero__phone, .actions, .links { display: none !important; }
+  .js [data-s] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .slide, .hero { min-height: 0; padding-block: 18px; }
+  .case section, .strip > div, .rows li, .receipt { break-inside: avoid; }
+  .receipt { position: static !important; }
+  * { print-color-adjust: exact; }
+}
 .hero .lede { max-width: 44ch; }
