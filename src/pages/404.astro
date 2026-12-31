@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { kanjiba } from '../data/facts';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Page not found: Eduardo Bogado" description="There is no page at this address." indexed={false}>
+  <main id="main" class="wrap lost">
+    <p class="byline"><span class="byline__name">Eduardo Bogado</span></p>
+    <h1 class="title">There is no page here.</h1>
+    <p class="lede">The address may be old or mistyped. Everything is on one page.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href={`${base}/`}>Go to the portfolio</a>
+      <a class="btn" href={kanjiba.live}>Open Kanjiba</a>
+    </div>
+  </main>
+</Base>
+<style>
+  .lost { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding-block: 48px; }
+</style>

@@ -5,11 +5,22 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  /** False on the 404 page: no canonical address, and search engines are told to skip it. */
+  indexed?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, indexed = true } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(`${base}/og.png`, Astro.site).href;
+const home = new URL(`${base}/`, Astro.site).href;
+const person = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Eduardo Bogado',
+  url: home,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Kyoto University' },
+  sameAs: ['https://github.com/eduardob999'],
+});
 ---
 <!doctype html>
 <html lang="en" class="eco">
@@ -18,13 +29,16 @@ const og = new URL(`${base}/og.png`, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {indexed ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b131f" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}/favicon-96.png`} type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="sitemap" href={`${base}/sitemap.xml`} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eduardo Bogado" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -33,6 +47,7 @@ const og = new URL(`${base}/og.png`, Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Eduardo Bogado: models and apps that show their evidence." />
     <meta name="twitter:card" content="summary_large_image" />
+    {indexed && <script is:inline type="application/ld+json" set:html={person} />}
     <Font cssVariable="--font-display" preload={[{ weight: 700 }]} />
     <Font cssVariable="--font-body" />
   </head>
