@@ -66,6 +66,33 @@ async function reach(page) {
   throw new Error('no question with eight strokes');
 }
 
+/**
+ * Nexo's previews are written for testing. For the portfolio the same screens carry invented cards about a book order,
+ * put in place of the originals while the preview file is being served. Only the data changes, never the app.
+ */
+const NEXO_DATA = [
+  ['Supervisor asks for the meeting summary before Monday', 'Order the textbook before the shop closes'],
+  ['Report for the polymer chemistry course', 'Essay for the statistics course'],
+  ['Confirm the lab visit time with the supervisor', 'Reply to the bookshop about the order'],
+  ['Seminar 15:00, Building 3 room 204', 'Reading group 15:00, library room 2'],
+  ['Which documents the ward office needs', 'Which parcel lockers open on Sunday'],
+  ['Reply to the housing office about the lease form', 'Pick up the reserved novel'],
+  ['housing@example.org', 'orders@example.org'],
+  ['housing form', 'order form'],
+  ['Lease form for the winter term', 'Your order for the winter term'],
+  ['igned lease form', 'igned order form'],
+  ['a copy of my residence card', 'a copy of the receipt'],
+  ['a copy of your residence card', 'the receipt'],
+  ['Residence card', 'Receipt'],
+  ['¥120,000', '¥4,200'],
+  ['サンプル不動産', 'サンプル書店'],
+  [/\bLab\b/g, 'Library'],
+  [/\blab\b/g, 'library'],
+  ['kyoto-u-edu.zoom.us', 'meet.example.org'],
+];
+/** Words that must not be on the portfolio, even as test data. */
+const NOT_SHOWN = /supervisor|\blab\b|kyoto|\blease\b|residence|polymer|housing/i;
+
 const SHOTS = {
   kanji: [
     ['kanji-handwriting', `${KANJI}/?bare=1&input=handwriting#/preview/writing`, async (page) => draw(page, await reach(page))],
@@ -108,6 +135,13 @@ await Promise.all(jobs.map(async ([scheme, name, url, act]) => {
   const page = await browser.newPage({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: 'reduce' });
   page.setDefaultTimeout(6000);
   page.on('pageerror', (e) => console.log(name, scheme, String(e)));
+  if (name.startsWith('nexo')) {
+    await page.route('**/src/preview/*.ts*', async (route) => {
+      const response = await route.fetch();
+      const body = NEXO_DATA.reduce((t, [from, to]) => t.replaceAll(from, to), await response.text());
+      await route.fulfill({ response, body });
+    });
+  }
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(800);
@@ -115,6 +149,8 @@ await Promise.all(jobs.map(async ([scheme, name, url, act]) => {
     await page.screenshot({ path: `${OUT}/${name}-${scheme}-failed.png` });
     throw e;
   });
+  const shown = await page.evaluate(() => document.body.innerText);
+  if (name.startsWith('nexo') && NOT_SHOWN.test(shown)) throw new Error(`${name}: "${shown.match(NOT_SHOWN)[0]}" is on the screen`);
   await page.screenshot({ path: `${OUT}/${name}-${scheme}.png` });
   console.log('ok', name, scheme);
 }));
